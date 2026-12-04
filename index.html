@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="style.css" />
   <script>
     document.documentElement.classList.add("js");
-    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   </script>
 </head>
 <body>
@@ -27,7 +26,7 @@
 
   <header class="navbar">
     <div class="container nav-content">
-      <a class="logo" href="#hero"><span data-sprite="monkey" data-size="22"></span>pratham</a>
+      <a class="logo" href="#hero">pratham</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#experience">Work</a>
@@ -37,11 +36,10 @@
       </nav>
       <div class="nav-tools">
         <button id="termOpen" class="icon-btn" aria-label="Open the terminal (shortcut: backtick)"><i data-ico="terminal"></i></button>
-        <button id="themeToggle" class="icon-btn" aria-label="Switch between dark and light"><i data-ico="moon"></i></button>
         <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><i data-ico="menu"></i></button>
       </div>
     </div>
-    <div class="trail" aria-hidden="true"><div class="trail-fill"></div><button class="trail-monkey" id="trailMonkey" tabindex="-1" data-sprite="monkey" data-size="20"></button></div>
+    <div class="trail" aria-hidden="true"><div class="trail-fill"></div></div>
     <div id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
       <a href="#about">About</a>
       <a href="#experience">Work</a>
@@ -218,7 +216,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Made by hand in Ahmedabad. No framework, no build step. <a class="contact-link" href="https://github.com/PrathamBhavsar/PrathamBhavsar.github.io" target="_blank" rel="noopener noreferrer">View source</a>.</p>
+      <p>Designed and built with AI agents (Claude Code). Pratham directs, reviews and ships. No framework, no build step. <a class="contact-link" href="https://github.com/PrathamBhavsar/PrathamBhavsar.github.io" target="_blank" rel="noopener noreferrer">View source</a>.</p>
       <p class="muted-small">Psst. Try the Konami code.</p>
     </div>
   </footer>

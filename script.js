@@ -47,25 +47,6 @@ function toggleArcade() {
 
 window.SITE = { toast, bananas, toggleArcade, esc, inline };
 
-/* ---------- theme ---------- */
-
-const themeToggle = $("#themeToggle");
-function paintThemeIcon() {
-  const light = root.getAttribute("data-theme") === "light";
-  const use = themeToggle && $("use", themeToggle);
-  if (use) use.setAttribute("href", use.getAttribute("href").replace(/#i-.*/, light ? "#i-sun" : "#i-moon"));
-  const meta = $('meta[name="theme-color"]');
-  if (meta) meta.content = light ? "#f6efe1" : "#14110e";
-}
-function setTheme(t) {
-  root.setAttribute("data-theme", t);
-  try { localStorage.setItem("theme", t); } catch (e) {}
-  paintThemeIcon();
-}
-window.SITE.setTheme = setTheme;
-paintThemeIcon();
-if (themeToggle) themeToggle.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light"));
-
 /* ---------- mobile nav ---------- */
 
 const menuToggle = $("#menuToggle");
@@ -90,22 +71,21 @@ document.addEventListener("click", (e) => {
   if (!btn) return;
   const text = btn.dataset.copy;
   const done = () => toast("copied: " + text);
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => toast("couldn't copy. select it by hand"));
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => toast("couldn't copy. select it manually"));
   else {
     const ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); done(); } catch (err) { toast("couldn't copy. select it by hand"); }
+    try { document.execCommand("copy"); done(); } catch (err) { toast("couldn't copy. select it manually"); }
     ta.remove();
   }
 });
 
-/* ---------- scroll trail: a monkey rides the progress bar ---------- */
+/* ---------- scroll progress bar ---------- */
 
 const trail = $(".trail");
-const monkey = $("#trailMonkey");
 if (trail) {
-  let ticking = false, stopTimer;
+  let ticking = false;
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
@@ -114,15 +94,9 @@ if (trail) {
   };
   addEventListener("scroll", () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    if (monkey) {
-      monkey.classList.add("moving");
-      clearTimeout(stopTimer);
-      stopTimer = setTimeout(() => monkey.classList.remove("moving"), 160);
-    }
   }, { passive: true });
   addEventListener("resize", update);
   update();
-  if (monkey) monkey.addEventListener("click", () => { toast("ooh ooh!"); bananas(18); });
 }
 
 /* ---------- konami ---------- */

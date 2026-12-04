@@ -27,7 +27,7 @@
   const out = el.querySelector(".term-out");
   const input = el.querySelector("input");
   const chips = el.querySelector(".term-chips");
-  ["help", "ls", "about", "contact", "theme"].forEach((c) => {
+  ["help", "ls", "about", "contact"].forEach((c) => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = c;
     b.addEventListener("click", () => { run(c); input.focus({ preventScroll: true }); });
@@ -73,7 +73,6 @@
         ["work", "where I've worked"],
         ["skills", "what I reach for"],
         ["contact", "email and links"],
-        ["theme [dark|light]", "switch theme"],
         ["ssh", "the real terminal version"],
         ["clear / exit", ""],
       ].forEach(([c, d]) => line("  " + c.padEnd(20) + d));
@@ -121,10 +120,6 @@
       data.profile.links.forEach((l) => link(l.label + " → " + l.url.replace(/^https?:\/\//, ""), l.url, true));
     },
     ssh() { line("ssh ssh.prathambhavsar.in", "hi"); line("that's the same site, in a real terminal. copied to your clipboard.", "dim"); copy("ssh ssh.prathambhavsar.in"); },
-    theme(args) {
-      const t = args[0] === "light" || args[0] === "dark" ? args[0] : document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      SITE.setTheme(t); line("theme: " + t, "ok");
-    },
     arcade() { SITE.toggleArcade(); line("↑↑↓↓←→←→BA also works.", "dim"); },
     banana() { SITE.bananas(26); line("ooh ooh ah ah", "ok"); },
     monkey() { COMMANDS.banana(); },
