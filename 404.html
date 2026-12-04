@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lost · Pratham Bhavsar</title>
+  <meta name="description" content="This page does not exist." />
+  <meta name="theme-color" content="#14110e" />
+  <meta property="og:title" content="Lost · Pratham Bhavsar" />
+  <meta property="og:description" content="This page does not exist." />
+  <meta property="og:image" content="https://prathambhavsar.in/media/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a class="logo" href="/index.html"><span data-sprite="monkey" data-size="22"></span>pratham</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#experience">Work</a>
+        <a href="/index.html#skills">Skills</a>
+        <a href="/index.html#projects">Projects</a>
+        <a href="/index.html#contact">Say hi</a>
+      </nav>
+      <div class="nav-tools">
+        <button id="termOpen" class="icon-btn" aria-label="Open the terminal (shortcut: backtick)"><i data-ico="terminal"></i></button>
+        <button id="themeToggle" class="icon-btn" aria-label="Switch between dark and light"><i data-ico="moon"></i></button>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><i data-ico="menu"></i></button>
+      </div>
+    </div>
+    <div class="trail" aria-hidden="true"><div class="trail-fill"></div><button class="trail-monkey" id="trailMonkey" tabindex="-1" data-sprite="monkey" data-size="20"></button></div>
+    <div id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
+      <a href="/index.html#about">About</a>
+      <a href="/index.html#experience">Work</a>
+      <a href="/index.html#skills">Skills</a>
+      <a href="/index.html#projects">Projects</a>
+      <a href="/index.html#contact">Say hi</a>
+    </div>
+  </header>
+
+  <main id="main" class="lost">
+    <div class="container">
+      <span class="lost-sprite" data-sprite="monkey" data-size="96"></span>
+      <p class="eyebrow">error 404</p>
+      <h1 class="lost-title">This page fell out of prod.</h1>
+      <p class="hero-intro">The link is wrong, or I renamed something and forgot. Either way, the monkey's looking into it.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/">Back to the front page</a>
+        <a class="btn ghost" href="/#projects">See the projects</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Made by hand in Ahmedabad. No framework, no build step. <a class="contact-link" href="https://github.com/PrathamBhavsar/PrathamBhavsar.github.io" target="_blank" rel="noopener noreferrer">View source</a>.</p>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/sprites.js" data-base="/"></script>
+  <script src="/script.js"></script>
+  <script src="/terminal.js"></script>
+</body>
+</html>

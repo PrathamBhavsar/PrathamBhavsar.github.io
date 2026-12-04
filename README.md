@@ -11,6 +11,27 @@ Static portfolio. No build step — GitHub Pages serves the files as they are.
 
 `projects.json` is the only source of truth for cards, links and metadata. No code change needed.
 
+## Look and feel
+
+- Palette and motion live in `style.css` (CSS variables at the top; motion uses `steps()` on purpose).
+- Pixel mascots are text grids in `sprites.js` (one per project slug, plus `monkey`). Add a project, add a 16x16 grid with its slug as the key.
+- Icons are `icons.svg` (pixelarticons, MIT). To change the set: `./tools/build-icons.sh moon sun mail ...`
+- Fonts are self-hosted in `fonts/` (Pixelify Sans and JetBrains Mono, both OFL).
+- `terminal.js` is the in-page terminal (press `` ` ``). It reads `profile.json` and `projects.json`, so edit those, not the script.
+- `profile.json` can carry a `"now": {"updated": "...", "text": "..."}` block; the home page shows it as a card when present.
+- Konami code toggles arcade mode.
+- The social card is `media/og.png`; favicon is the monkey sprite.
+
+## Look and feel
+
+- Palette and motion live in `style.css` (CSS variables at the top; motion uses `steps()` on purpose).
+- Pixel mascots are text grids in `sprites.js`, one per project slug plus `monkey`. Add a project, add a 16x16 grid keyed by its slug.
+- Icons are `icons.svg` (pixelarticons, MIT). Change the set with `./tools/build-icons.sh moon sun mail ...`
+- Fonts are self-hosted in `fonts/` (Pixelify Sans and JetBrains Mono, both OFL).
+- `terminal.js` is the in-page terminal (press the backtick key). It reads `profile.json` and `projects.json`, so edit those, not the script.
+- `profile.json` can carry `"now": {"updated": "...", "text": "..."}`; the home page shows it as a card when present.
+- The Konami code toggles arcade mode. The social card is `media/og.png`.
+
 ## Link policy
 
 Three tiers, rendered from `links[].kind`:
