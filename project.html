@@ -2,57 +2,68 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Case Study | Pratham Bhavsar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Case study · Pratham Bhavsar</title>
+  <meta name="description" content="A project case study by Pratham Bhavsar." />
+  <meta name="theme-color" content="#14110e" />
+  <meta property="og:title" content="Case study · Pratham Bhavsar" />
+  <meta property="og:description" content="A project case study by Pratham Bhavsar." />
+  <meta property="og:image" content="https://prathambhavsar.in/media/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="navbar">
     <div class="container nav-content">
-      <a class="logo" href="index.html">Pratham Bhavsar</a>
+      <a class="logo" href="index.html"><span data-sprite="monkey" data-size="22"></span>pratham</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html#about">About</a>
-        <a href="index.html#experience">Experience</a>
+        <a href="index.html#experience">Work</a>
         <a href="index.html#skills">Skills</a>
         <a href="index.html#projects">Projects</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="index.html#contact">Say hi</a>
       </nav>
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light mode">
-        <span class="icon" aria-hidden="true">◐</span>
-      </button>
-      <button id="menuToggle" class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-tools">
+        <button id="termOpen" class="icon-btn" aria-label="Open the terminal (shortcut: backtick)"><i data-ico="terminal"></i></button>
+        <button id="themeToggle" class="icon-btn" aria-label="Switch between dark and light"><i data-ico="moon"></i></button>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><i data-ico="menu"></i></button>
+      </div>
     </div>
+    <div class="trail" aria-hidden="true"><div class="trail-fill"></div><button class="trail-monkey" id="trailMonkey" tabindex="-1" data-sprite="monkey" data-size="20"></button></div>
     <div id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
       <a href="index.html#about">About</a>
-      <a href="index.html#experience">Experience</a>
+      <a href="index.html#experience">Work</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#projects">Projects</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.html#contact">Say hi</a>
     </div>
   </header>
 
-  <main class="study-main">
+  <main id="main" class="study-main">
     <div class="container">
-      <a class="back-link" href="index.html#projects"><i data-lucide="arrow-left"></i> All projects</a>
+      <a class="back-link" href="index.html#projects"><i data-ico="arrow-left"></i> All projects</a>
       <article id="study" class="study">
         <p class="load-error">Loading case study…</p>
       </article>
+      <nav id="studyNav" class="study-nav" aria-label="More projects"></nav>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="currentYear"></span> Pratham Bhavsar. All rights reserved.</p>
+      <p>Made by hand in Ahmedabad. No framework, no build step. <a class="contact-link" href="https://github.com/PrathamBhavsar/PrathamBhavsar.github.io" target="_blank" rel="noopener noreferrer">View source</a>.</p>
     </div>
   </footer>
-
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="sprites.js"></script>
   <script src="script.js"></script>
+  <script src="terminal.js"></script>
 </body>
 </html>

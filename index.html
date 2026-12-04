@@ -2,189 +2,215 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pratham Bhavsar | Developer Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pratham Bhavsar · backend engineer</title>
+  <meta name="description" content="Pratham Bhavsar builds backends in Rust and Go. Seven projects, written up from the code: an affiliate ledger, a self-hosted support inbox, a terminal for coding agents and more." />
+  <meta name="theme-color" content="#14110e" />
+  <link rel="canonical" href="https://prathambhavsar.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pratham Bhavsar · backend engineer" />
+  <meta property="og:description" content="Rust and Go backends, and a lot of thought about what happens when things go wrong." />
+  <meta property="og:url" content="https://prathambhavsar.in/" />
+  <meta property="og:image" content="https://prathambhavsar.in/media/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
   <header class="navbar">
     <div class="container nav-content">
-      <a class="logo" href="#hero">Pratham Bhavsar</a>
+      <a class="logo" href="#hero"><span data-sprite="monkey" data-size="22"></span>pratham</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience">Work</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Say hi</a>
       </nav>
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light mode">
-        <span class="icon" aria-hidden="true">◐</span>
-      </button>
-      <button id="menuToggle" class="menu-toggle" aria-label="Open navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-tools">
+        <button id="termOpen" class="icon-btn" aria-label="Open the terminal (shortcut: backtick)"><i data-ico="terminal"></i></button>
+        <button id="themeToggle" class="icon-btn" aria-label="Switch between dark and light"><i data-ico="moon"></i></button>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><i data-ico="menu"></i></button>
+      </div>
     </div>
+    <div class="trail" aria-hidden="true"><div class="trail-fill"></div><button class="trail-monkey" id="trailMonkey" tabindex="-1" data-sprite="monkey" data-size="20"></button></div>
     <div id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
+      <a href="#experience">Work</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Say hi</a>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section id="hero" class="hero">
-      <div class="container hero-content">
-        <div class="hero-media">
-          <div class="avatar" aria-hidden="true">
-            <img src="monkey.gif" alt="Profile" />
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">~/pratham $ whoami</p>
+          <h1 class="sr-only">Pratham</h1>
+<pre class="banner" aria-hidden="true">░█▀█░█▀▄░█▀█░▀█▀░█░█░█▀█░█▄█
+░█▀▀░█▀▄░█▀█░░█░░█▀█░█▀█░█░█
+░▀░░░▀░▀░▀░▀░░▀░░▀░▀░▀░▀░▀░▀</pre>
+          <p class="hero-lead">I build backends, and I think a lot about what happens when the disk fills up.</p>
+          <p class="hero-intro">
+            Mostly Rust and Go, some TypeScript. I like the boring failures: a full disk, a webhook that arrives twice, a machine that quietly drops off the network.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">See the work</a>
+            <a class="btn ghost" href="#contact">Say hi</a>
           </div>
-        </div>
-        <p class="eyebrow">Backend &amp; Full-Stack Engineer</p>
-        <h1>Rust and Go backends that keep their promises</h1>
-        <p class="hero-intro">
-          I build the server side of things: trackers that take clicks without waiting on a database, ledgers that always balance, and content pipelines that push files out to many servers. Mostly Rust, Go and TypeScript, and I put a lot of effort into what happens when a disk fills up or a webhook arrives twice.
-        </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projects">View Projects</a>
-          <a class="btn ghost" href="#contact">Get in Touch</a>
-        </div>
-        <p class="muted terminal-line">Prefer a terminal? Run <code>ssh ssh.prathambhavsar.in</code></p>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>About</h2>
-          <p>Professional summary</p>
-        </div>
-        <div class="card">
-          <p>
-            I started out writing Flutter apps and moved to backends because that's where the interesting problems were. These days I mostly write Rust (axum, SQLx) and Go, with Postgres underneath and React or Next.js on top. Lately I've been building open-source tools I'd want to use myself: an affiliate engine, a self-hosted support inbox, a study tool, and a terminal workspace for running coding agents. Some client work sits next to those, mostly content-distribution systems.
+          <p class="terminal-line">Prefer a terminal? Press <kbd>`</kbd> here, or run
+            <button class="copy-cmd" data-copy="ssh ssh.prathambhavsar.in" aria-label="Copy ssh command"><code>ssh ssh.prathambhavsar.in</code><i data-ico="copy"></i></button>
           </p>
         </div>
+        <figure class="hero-media">
+          <div class="avatar"><img src="media/monkey-pixel.gif" width="64" height="48" alt="A monkey typing furiously on a laptop" /></div>
+          <figcaption class="bubble">me, mid-bug<span class="cursor" aria-hidden="true"></span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="experience" class="section">
+    <section class="stats" aria-label="Some numbers">
+      <div class="container stats-row">
+        <p><b>7</b><span>projects below</span></p>
+        <p><b>25</b><span>Rust crates in Kestrel</span></p>
+        <p><b>500</b><span>Kestrel commits since Nov 16</span></p>
+        <p><b>418</b><span>LearnPuppy commits in 3 weeks</span></p>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
       <div class="container">
-        <div class="section-header">
-          <h2>Experience</h2>
-          <p>Recent roles and responsibilities</p>
+        <header class="section-header">
+          <h2>The short version</h2>
+        </header>
+        <div class="about-grid">
+          <div class="prose-lite">
+            <p>I started with Flutter apps and drifted into backends, because that's where the problems I cared about lived. Now it's mostly Rust (axum, SQLx) and Go on Postgres, with React or Next.js on top.</p>
+            <p>On the side I build tools I want to use myself: an affiliate engine, a self-hosted support inbox, a study tool, and a terminal for running coding agents. Client work through Nyxos is mostly content-distribution systems.</p>
+          </div>
+          <aside class="now" id="nowCard" hidden>
+            <p class="now-label">now <span id="nowDate"></span></p>
+            <p id="nowText"></p>
+          </aside>
         </div>
-        <div class="grid cards">
-          <article class="card">
-            <h3>Software Development Engineer</h3>
-            <p class="muted">Pixel Gen · 08/2025 – Present</p>
+      </div>
+    </section>
+
+    <section id="experience" class="section reveal">
+      <div class="container">
+        <header class="section-header">
+          <h2>Where I've worked</h2>
+          <p>newest first, like <code>git log</code> would show it</p>
+        </header>
+        <ol class="gitlog">
+          <li>
+            <p class="gl-head"><code class="hash">8f3a2c1</code> <span class="ref">HEAD → now</span> <span class="when">08/2025 – now</span></p>
+            <h3>Software Development Engineer · Pixel Gen</h3>
             <p>Backend and web work, including the deploy pipeline, so releases don't need someone awake to babysit them.</p>
-          </article>
-          <article class="card">
-            <h3>Developer, client projects</h3>
-            <p class="muted"><a href="https://nyxos.in/" target="_blank" rel="noopener noreferrer" class="contact-link">Nyxos</a> · Present</p>
-            <p>Part of a seven-person dev collective that takes on client work: backends, content pipelines and apps. Small teams, short cycles, shipped to production.</p>
-          </article>
-          <article class="card">
-            <h3>Flutter Developer</h3>
-            <p class="muted">Prudent Corporate · 09/2025 – 02/2026</p>
+          </li>
+          <li>
+            <p class="gl-head"><code class="hash">c91d07e</code> <span class="ref">now</span> <span class="when">alongside</span></p>
+            <h3>Developer · <a class="contact-link" href="https://nyxos.in/" target="_blank" rel="noopener noreferrer">Nyxos</a></h3>
+            <p>One of seven developers taking on client work: backends, content pipelines and apps. Small team, short cycles, shipped to production.</p>
+          </li>
+          <li>
+            <p class="gl-head"><code class="hash">47be9d3</code> <span class="when">09/2025 – 02/2026</span></p>
+            <h3>Flutter Developer · Prudent Corporate</h3>
             <p>Flutter apps on the money side, where a wrong number on screen turns into a support ticket.</p>
-          </article>
-          <article class="card">
-            <h3>Flutter Developer</h3>
-            <p class="muted">Nautilus Techlabs · 02/2024 – 09/2025</p>
+          </li>
+          <li>
+            <p class="gl-head"><code class="hash">1d60a4f</code> <span class="when">02/2024 – 09/2025</span></p>
+            <h3>Flutter Developer · Nautilus Techlabs</h3>
             <p>Shipped production Flutter apps for clients and wired AI chat features into them.</p>
-          </article>
-          <article class="card">
-            <h3>Flutter Intern</h3>
-            <p class="muted">Exito Systems · 11/2023 – 02/2024</p>
-            <p>First real codebase — fixing UI bugs and chasing down why a screen felt slow, one profile trace at a time.</p>
-          </article>
-        </div>
+          </li>
+          <li>
+            <p class="gl-head"><code class="hash">b2e5518</code> <span class="when">11/2023 – 02/2024</span></p>
+            <h3>Flutter Intern · Exito Systems</h3>
+            <p>First real codebase. Fixing UI bugs and chasing down why a screen felt slow, one profile trace at a time.</p>
+          </li>
+          <li class="gl-root">
+            <p class="gl-head"><code class="hash">0000001</code> <span class="when">2024</span></p>
+            <h3>B.Tech Computer Engineering · Gandhinagar Institute of Technology</h3>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="skills" class="section reveal">
       <div class="container">
-        <div class="section-header">
-          <h2>Skills</h2>
-          <p>Core technologies and tools</p>
-        </div>
-        <div class="tags">
-          <span class="tag"><i data-lucide="cog"></i> Rust</span>
-          <span class="tag"><i data-lucide="zap"></i> Go</span>
-          <span class="tag"><i data-lucide="braces"></i> TypeScript</span>
-          <span class="tag"><i data-lucide="atom"></i> React / Next.js</span>
-          <span class="tag"><i data-lucide="database"></i> PostgreSQL</span>
-          <span class="tag"><i data-lucide="scroll-text"></i> Python / FastAPI</span>
-          <span class="tag"><i data-lucide="hexagon"></i> Node / Bun</span>
-          <span class="tag"><i data-lucide="container"></i> Docker / systemd / Caddy</span>
-          <span class="tag"><i data-lucide="workflow"></i> CI/CD</span>
-          <span class="tag"><i data-lucide="film"></i> FFmpeg</span>
-          <span class="tag"><i data-lucide="smartphone"></i> Flutter</span>
-          <span class="tag"><i data-lucide="git-branch"></i> Git</span>
+        <header class="section-header">
+          <h2>What I reach for</h2>
+          <p>and where you can see it in use below</p>
+        </header>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Every day</h3>
+            <dl>
+              <dt>Rust</dt><dd>axum, SQLx, ratatui. Kestrel, Deskpost, bunfiiliate, LearnPuppy.</dd>
+              <dt>Go</dt><dd>Echo, sqlc, pgx. Beacon and ImageHub, no ORM.</dd>
+              <dt>TypeScript</dt><dd>React and Next.js, mostly the admin screens on top of those backends.</dd>
+              <dt>PostgreSQL</dt><dd>Under almost everything here.</dd>
+            </dl>
+          </div>
+          <div class="skill-group">
+            <h3>Comfortable in</h3>
+            <dl>
+              <dt>Python</dt><dd>FastAPI and Celery, from OctopusHub.</dd>
+              <dt>Node / Bun</dt><dd>The JavaScript side of the stack.</dd>
+              <dt>Docker, systemd, Caddy</dt><dd>How things actually get deployed.</dd>
+              <dt>FFmpeg</dt><dd>Video trimming and conversion pipelines.</dd>
+              <dt>CI/CD, Git</dt><dd>A failing check is a feature.</dd>
+            </dl>
+          </div>
+          <div class="skill-group">
+            <h3>Where I started</h3>
+            <dl>
+              <dt>Flutter</dt><dd>Three jobs' worth of production apps, plus AI chat features.</dd>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="projects" class="section section-projects">
       <div class="container">
-        <div class="section-header">
+        <header class="section-header">
           <h2>Projects</h2>
-          <p>Seven projects, written from the code</p>
-        </div>
+          <p>seven of them, written up from the code. Each one has its own little mascot.</p>
+        </header>
         <div id="projectIndex" class="project-index">
           <p class="load-error">Loading projects…</p>
         </div>
       </div>
     </section>
 
-    <section id="education" class="section">
+    <section id="contact" class="section reveal">
       <div class="container">
-        <div class="section-header">
-          <h2>Education</h2>
-          <p>Academic background</p>
-        </div>
-        <div class="card">
-          <h3>B.Tech Computer Engineering</h3>
-          <p class="muted">Gandhinagar Institute of Technology · 2024</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Contact</h2>
-          <p>Let’s build something great</p>
-        </div>
-        <div class="grid contact-grid">
-          <div class="card">
-            <h3>Email</h3>
-            <p><a href="mailto:pratham.bhavsar501@gmail.com" class="contact-link">pratham.bhavsar501@gmail.com</a></p>
+        <header class="section-header">
+          <h2>Say hi</h2>
+          <p>email is the quickest way to reach me</p>
+        </header>
+        <div class="contact">
+          <div class="mail-row">
+            <a class="mail" href="mailto:pratham.bhavsar501@gmail.com">pratham.bhavsar501@gmail.com</a>
+            <button class="btn ghost copy-btn" data-copy="pratham.bhavsar501@gmail.com"><i data-ico="copy"></i><span>Copy</span></button>
           </div>
-          <div class="card">
-            <h3>Phone</h3>
-            <p><a href="tel:+918490088684" class="contact-link">+91 8490088684</a></p>
-          </div>
-          <div class="card">
-            <h3>Profiles</h3>
-            <p><a href="https://github.com/PrathamBhavsar" class="contact-link" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/pratham-bhavsar/" class="contact-link" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-          </div>
-          <div class="card">
-            <h3>Terminal</h3>
-            <p><code>ssh ssh.prathambhavsar.in</code></p>
-          </div>
-          <div class="card">
-            <h3>Location</h3>
-            <p>Ahmedabad, India</p>
-          </div>
+          <ul class="contact-links">
+            <li><a href="https://github.com/PrathamBhavsar" target="_blank" rel="noopener noreferrer"><i data-ico="github"></i>GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/pratham-bhavsar/" target="_blank" rel="noopener noreferrer"><i data-ico="linkedin"></i>LinkedIn</a></li>
+            <li><button class="copy-cmd" data-copy="ssh ssh.prathambhavsar.in"><i data-ico="terminal"></i><code>ssh ssh.prathambhavsar.in</code></button></li>
+          </ul>
+          <p class="where">Ahmedabad, India</p>
         </div>
       </div>
     </section>
@@ -192,11 +218,15 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="currentYear"></span> Pratham Bhavsar. All rights reserved.</p>
+      <p>Made by hand in Ahmedabad. No framework, no build step. <a class="contact-link" href="https://github.com/PrathamBhavsar/PrathamBhavsar.github.io" target="_blank" rel="noopener noreferrer">View source</a>.</p>
+      <p class="muted-small">Psst. Try the Konami code.</p>
     </div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="sprites.js"></script>
   <script src="script.js"></script>
+  <script src="terminal.js"></script>
 </body>
 </html>
